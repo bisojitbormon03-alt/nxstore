@@ -5,27 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>NX Store</title>
 
+    <meta name="description" content="NX Store - Discover and download the best Android apps and games." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://nxstore-v1.vercel.app/" />
+
     <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="apple-touch-icon" href="assets/logo.png" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NX Store" />
     <meta property="og:title" content="NX Store" />
     <meta property="og:description" content="NX Store - Discover and download the best Android apps and games." />
-    <meta property="og:url" content="https://bisojitbormon03-alt.github.io/NX_-Store/" />
-    <meta property="og:image" content="https://bisojitbormon03-alt.github.io/NX_-Store/assets/logo.png" />
+    <meta property="og:url" content="https://nxstore-v1.vercel.app/" />
+    <meta property="og:image" content="https://nxstore-v1.vercel.app/assets/logo.png" />
+    <meta property="og:image:secure_url" content="https://nxstore-v1.vercel.app/assets/logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="1280" />
+    <meta property="og:image:alt" content="NX Store logo" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NX Store" />
     <meta name="twitter:description" content="NX Store - Discover and download the best Android apps and games." />
-    <meta name="twitter:image" content="https://bisojitbormon03-alt.github.io/NX_-Store/assets/logo.png" />
+    <meta name="twitter:image" content="https://nxstore-v1.vercel.app/assets/logo.png" />
+    <meta name="twitter:image:alt" content="NX Store logo" />
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NX Store",
-        "url": "https://bisojitbormon03-alt.github.io/NX_-Store/",
-        "logo": "https://bisojitbormon03-alt.github.io/NX_-Store/assets/logo.png"
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://nxstore-v1.vercel.app/#organization",
+                "name": "NX Store",
+                "url": "https://nxstore-v1.vercel.app/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://nxstore-v1.vercel.app/assets/logo.png",
+                    "width": 1280,
+                    "height": 1280
+                }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://nxstore-v1.vercel.app/#website",
+                "name": "NX Store",
+                "url": "https://nxstore-v1.vercel.app/",
+                "description": "NX Store - Discover and download the best Android apps and games.",
+                "inLanguage": "en",
+                "publisher": {
+                    "@id": "https://nxstore-v1.vercel.app/#organization"
+                }
+            }
+        ]
     }
     </script>
 
@@ -73,10 +105,29 @@
             }
         }
 
+        // SEO safety: lets recognised search-engine crawlers (for example the
+        // desktop Googlebot) load the normal store content instead of the
+        // "Device Not Supported" screen. Real desktop/tablet/TV visitors are
+        // still blocked exactly as before.
+        function nxIsSearchCrawler() {
+            try {
+                if (typeof navigator === "undefined") return false;
+
+                var ua = (navigator.userAgent || "").toString();
+                if (!ua) return false;
+
+                return /(Googlebot|AdsBot-Google|Mediapartners-Google|Google-InspectionTool|GoogleOther|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|WhatsApp|TelegramBot)/i.test(ua);
+            } catch (error) {
+                return false;
+            }
+        }
+
         var nxAllowed = false;
 
         try {
-            nxAllowed = nxIsSupportedMobilePhone() === true;
+            nxAllowed =
+                nxIsSupportedMobilePhone() === true ||
+                nxIsSearchCrawler() === true;
         } catch (error) {
             nxAllowed = false;
         }
